@@ -1,74 +1,60 @@
-import re
-import unicodedata
+import os
+
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+
+import numpy as np
+import pygame
+import pytest
 
 import tree
 
 
-def width(line):
-    line = re.sub(r"\033\[[\d;]*m", "", line)
-    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in line)
-
-
-def fresh(*things):
+@pytest.fixture(autouse=True)
+def bare():
+    pygame.init()
+    tree.loaded.clear()
     tree.ornaments.clear()
-    tree.typed.clear()
-    tree.now = 0
-    for thing in things:
-        tree.hang(thing)
+    yield
+    tree.ornaments.clear()
 
 
-def names():
-    return [thing(0) for thing, _ in tree.ornaments]
+def light(t, size=(480, 640)):
+    return pygame.surfarray.array3d(tree.frame(t, *size)).astype(float).mean()
 
 
-def test_every_line_fits_the_screen():
-    fresh("🐟", "小川", "圣诞快乐", "❤️", "a very long name here")
-    for cols, rows in ((40, 14), (80, 24), (110, 52)):
-        for t in range(0, 40):
-            lines = tree.draw(t / 2, cols, rows).split("\n")
-            assert len(lines) == rows
-            assert {width(line) for line in lines} == {cols}
+def test_every_ornament_makes_the_tree_brighter():
+    seen = [light(9)]
+    for word in ("Rex", "Python", "hello", "2026"):
+        tree.hang(word)
+        seen.append(light(9))
+    assert seen == sorted(seen) and seen[-1] > seen[0] * 1.5
 
 
-def test_colors_stay_in_range():
-    tree.TRUE_COLOR = True
-    fresh(*"abcdefgh")
-    for t in range(20):
-        numbers = re.findall(r"8;2;(-?\d+);(-?\d+);(-?\d+)m", tree.draw(t / 3))
-        assert all(0 <= int(n) <= 255 for color in numbers for n in color)
+def test_brightness_does_not_depend_on_window_size():
+    tree.hang("Rex")
+    small, large = light(9, (480, 640)), light(9, (960, 1280))
+    assert abs(small - large) / large < 0.2
 
 
-def test_bare_tree_has_no_star_until_something_hangs():
-    tree.TRUE_COLOR = True
-    fresh()
-    bare = tree.draw(0)
-    tree.hang("🐟")
-    assert bare != tree.draw(0)
+def test_a_word_flies_in_and_settles_facing_you():
+    tree.hang("Rex", when=1.0, facing=np.pi / 2 - 2.5 * tree.SPIN)
+    before = pygame.surfarray.array3d(tree.frame(0.9, 480, 640)).astype(float)
+    after = pygame.surfarray.array3d(tree.frame(3.2, 480, 640)).astype(float)
+    middle = slice(180, 300), slice(330, 480)
+    assert after[middle].max() > before[middle].max() + 40
 
 
-def test_typing_hangs_a_word():
-    fresh()
-    for key in "小川x\x7f\r":
-        tree.press(key)
-    assert names() == ["小川"] and tree.typed == []
-    for key in ("\ud83d", "\udc1f", "\r", "\r"):    # Windows 把一个表情拆成两半送过来
-        tree.press(key)
-    assert names() == ["小川", "🐟"]
+def test_odd_input_is_harmless():
+    for word in ("", "   ", "\ufe0f", "x" * 200):
+        tree.hang(word)
+    assert [o["word"] for o in tree.ornaments] == ["x" * 10]
+    tree.frame(3, 320, 240)
 
 
-def test_an_ornament_can_move():
-    fresh()
-
-    @tree.hang
-    def heart(t):
-        return "A" if t < 1 else "B"
-
-    assert tree.ornaments[0][0](0) == "A" and tree.ornaments[0][0](2) == "B"
-
-
-def test_what_you_just_hung_faces_you():
-    for t in (0.5, 3, 4.4, 7.9, 12):
-        fresh()
-        tree.draw(t)
-        tree.hang("鱼")
-        assert "鱼" in tree.draw(t)
+def test_window_types_deletes_hangs_and_quits():
+    key = lambda k: pygame.event.Event(pygame.KEYDOWN, key=k)
+    text = lambda s: pygame.event.Event(pygame.TEXTINPUT, text=s)
+    for event in (text("Re"), text("xy"), key(pygame.K_BACKSPACE), key(pygame.K_RETURN), key(pygame.K_RETURN), key(pygame.K_ESCAPE)):
+        pygame.event.post(event)
+    tree.show()
+    assert [o["word"] for o in tree.ornaments] == ["Rex"]
