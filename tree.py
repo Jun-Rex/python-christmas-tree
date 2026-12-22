@@ -97,13 +97,20 @@ def font(size, kind=0):
     return loaded[size, kind]
 
 
+def look(letter, size):
+    """这个字在普通字体里长什么样。"""
+    if (letter, size) not in loaded:
+        loaded[letter, size] = pygame.image.tobytes(font(size).render(letter, True, (255, 255, 255)), "RGBA")
+    return loaded[letter, size]
+
+
 def write(word, size, color):
     """把字画成一张图。普通字体里没有的，就去表情字体里找。"""
     parts = []
     for letter in word:
         if letter in "\ufe0f\u200d":
             continue
-        known = font(size).metrics(letter) != font(size).metrics("\uffff") or letter == " "
+        known = look(letter, size) != look("\uffff", size) or letter == " "    # 没有的字，画出来都是同一个方框
         part = font(size, 0 if known else 1).render(letter, True, color)
         if not known:                                                   # 表情字体只有一种大小，自己缩
             part = pygame.transform.smoothscale(part, (round(size * 1.1 * part.get_width() / part.get_height()), round(size * 1.1)))

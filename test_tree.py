@@ -58,3 +58,18 @@ def test_window_types_deletes_hangs_and_quits():
         pygame.event.post(event)
     tree.show()
     assert [o["word"] for o in tree.ornaments] == ["Rex"]
+
+
+def test_no_letter_goes_missing_at_any_size():
+    for size in range(12, 80, 3):
+        for letter in "Rex, 2026!Wij":
+            if letter != " ":
+                assert pygame.surfarray.array_alpha(tree.write(letter, size, (255, 255, 255))).max() > 60, (letter, size)
+
+
+def test_prompt_is_complete_when_the_font_has_chinese():
+    if tree.look("字", 40) == tree.look("\uffff", 40):
+        pytest.skip("这台机器没有中文字体")
+    for size in range(12, 80):
+        for letter in "打几个字，按回车挂上去":
+            assert pygame.surfarray.array_alpha(tree.write(letter, size, (255, 255, 255))).max() > 60, (letter, size)
