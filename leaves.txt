@@ -1,0 +1,32 @@
+1994 Tkinter
+1995 Numeric
+1996 PIL
+1998 Zope wxPython
+1999 Stackless fonttools
+2000 biopython mod_python reportlab pygame
+2001 SCons scipy psycopg ipython nltk Twisted pyOpenSSL coverage pymssql
+2002 CherryPy docutils pexpect
+2003 matplotlib pyparsing python-dateutil pylint paramiko dnspython
+2004 setuptools pytest beautifulsoup4 pytz zope.interface Markdown py psycopg2
+2005 lxml networkx Django xlrd simplejson pyasn1 pyflakes decorator pypdf
+2006 Pygments numpy SQLAlchemy greenlet Mako chardet PyYAML httplib2
+2007 Werkzeug virtualenv sympy mpmath Cython shapely pg8000 babel thrift
+2008 Sphinx scrapy protobuf Jinja2 pip joblib rsa termcolor webcolors pycountry h5py urllib3 GitPython pycparser dulwich
+2009 pandas execnet isodate keyring tornado PyMySQL pymongo py4j billiard celery prettytable pkginfo statsmodels APScheduler setproctitle regex redis sqlparse scikit-image psutil dill msgpack
+2010 iniconfig six MarkupSafe pillow openpyxl colorama scikit-learn Flask blinker gitdb gunicorn pyzmq croniter bleach kombu ijson ecdsa flake8 peewee gensim Theano watchdog Send2Trash pyperclip
+2011 certifi requests salt PyJWT pyasn1-modules alembic itsdangerous nodeenv jsonpointer jsonpatch smmap pyee mmh3 humanize stripe phonenumbers portalocker weasyprint PyOTP qrcode tldextract hiredis
+2012 mypy Faker cffi botocore jsonschema wheel oauthlib more-itertools tzlocal webencodings uritemplate jedi xmltodict awscli lz4 text-unidecode semver numba arrow argcomplete amqp ImageIO colorlog fakeredis PyGithub inflection patsy freezegun stevedore astropy SecretStorage invoke
+2013 idna pathspec jmespath aiohttp websockets tqdm wrapt defusedxml distlib tabulate xlsxwriter bcrypt PyNaCl traitlets toml structlog tinycss2 CacheControl jsonref isort marshmallow hypothesis responses mccabe toolz markdownify plotly pandocfilters av flask-cors humanfriendly future pyphen PySocks zopfli astroid coloredlogs elasticsearch snowballstemmer soundfile moto pyspark
+2014 boto3 packaging cryptography click python-dotenv filelock wcwidth cachetools prompt_toolkit kiwisolver ruamel.yaml xxhash jaraco.context pre-commit backoff ptyprocess pycryptodome pdfminer.six llvmlite mistune deepdiff olefile dateparser cleo graphviz xgboost
+2015 pluggy jupyter attrs grpcio et-xmlfile pytest-asyncio httptools cloudpickle email-validator hpack h2 hyperframe cycler jaraco.classes asn1crypto aiofiles jupyter-core nbformat jupyter-client multiprocess argon2-cffi setuptools-scm graphql-core pdfplumber requests-file ipykernel typeguard nbconvert smart-open click-plugins datadog json5 limits entrypoints ipywidgets dask spacy keras tensorflow chainer brotli pymupdf tensorboard mxnet
+2016 h11 s3transfer multidict aiobotocore yarl google-auth tenacity distro uvloop s3fs zstandard docker asgiref asyncpg fastjsonschema asttokens async-timeout kubernetes cbor2 wsproto pycodestyle pendulum pycryptodomex msrest boolean.py vine filetype confluent-kafka bytecode testcontainers altair amazon-ion pyarrow lightgbm opencv-python
+2017 pydantic uvicorn google-api-core mypy-extensions Authlib jeepney identify Deprecated parso aiosqlite deprecation typing-inspect durationpy cssselect2 jsonpath-ng torch absl-py grpclib ddtrace fqdn async-lru trio cattrs sentencepiece wandb onnx ray
+2018 anyio starlette tomlkit fastapi sniffio zipp grpcio-status soupsieve shellingham proto-plus psycopg2-binary orjson msal onnxruntime flatbuffers sentry-sdk cfgv black aioitertools loguru nest-asyncio aiofile typedload bracex wcmatch installer poetry grimp omegaconf pip-api einops jax ehtim
+2019 httpx httpcore rich fsspec frozenlist aiosignal typer threadpoolctl tokenizers azure-core azure-identity msal-extensions executing transformers pure-eval stack-data duckdb fastuuid awswrangler scramp boto3-stubs tree-sitter import-linter libcst postgrest gradio pyright
+2020 datasets tzdata markdown-it-py openai sse-starlette huggingface-hub editables exceptiongroup RapidFuzz beartype build debugpy lark slack-sdk caio poetry-core mdit-py-plugins comm linkify-it-py nbclient aiohttp-retry posthog isoduration uri-template crashtest pydyf accelerate deepspeed tinygrad playwright
+2021 platformdirs mdurl tomli psycopg-binary contourpy pypdfium2 pyproject-hooks pathable sqlglot types-PyYAML rich-rst tomli-w types-requests polars botocore-stubs ormsgpack textual synchronicity triton nh3 pgvector pip-audit msgspec opensearch-py realtime storage3 supabase
+2022 pydantic_core annotated-types referencing truststore ruff hatchling watchfiles tiktoken langchain safetensors py-serializable temporalio lazy-loader envier findpython pillow-heif curl-cffi diffusers lightning bitsandbytes modal
+2023 rpds-py anthropic httpx-sse langchain-core joserfc litellm cyclopts jsonschema-path langsmith uuid-utils databricks-sdk vcs-versioning json-repair ml-dtypes pbs-installer peft vllm mlx
+2024 fastapi-cli propcache jiter mcp uv narwhals fastmcp pytokens pymupdf4llm langgraph langgraph-sdk orderly-set tinyhtml5 logfire-api rignore
+2025 nexus-rpc annotated-doc hf-xet librt mcp-types pymupdf-layout backports.zstd ty nest-asyncio2 strands-agents genai-prices cuda-bindings rfc3987-syntax fastar cuda-pathfinder
+2026 httpx2 httpcore2 griffelib ast-serialize uncalled-for fastmcp-slim
