@@ -139,7 +139,7 @@ def hang(word, when=-9.0, facing=None):
     ink = pygame.surfarray.array3d(image)[xs, ys] / 255.0
     light = np.array([[1, .70, .30], [1, .42, .52], [.48, .78, 1], [.62, 1, .72]][n % 4]) * 0.62 + 0.38
     ornaments.append({
-        "word": word, "when": when, "h": [0.30, 0.52, 0.13, 0.68, 0.40, 0.22, 0.60, 0.06][n % 8],
+        "word": word, "when": when, "h": [0.270, 0.585, 0.165, 0.690, 0.375, 0.060, 0.480, 0.795][n % 8],
         "facing": math.pi / 2 + n * 2.4 if facing is None else facing,
         "x": (xs - solid.shape[0] / 2) * 0.0030, "y": (solid.shape[1] / 2 - ys) * 0.0030,
         "late": rnd.random(len(xs)) * 0.7, "from": rnd.normal(0, 1, (len(xs), 3)) * [0.55, 0.10, 0.25],

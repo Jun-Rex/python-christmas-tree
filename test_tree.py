@@ -73,3 +73,10 @@ def test_prompt_is_complete_when_the_font_has_chinese():
     for size in range(12, 80):
         for letter in "打几个字，按回车挂上去":
             assert pygame.surfarray.array_alpha(tree.write(letter, size, (255, 255, 255))).max() > 60, (letter, size)
+
+
+def test_neighbouring_words_never_overlap():
+    for i in range(8):
+        tree.hang("Rex" + str(i))
+    rows = sorted((o["h"] * tree.TALL + o["y"].min(), o["h"] * tree.TALL + o["y"].max()) for o in tree.ornaments)
+    assert all(low[1] < high[0] for low, high in zip(rows, rows[1:]))
