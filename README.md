@@ -6,7 +6,7 @@
 
 ## 跑起来
 
-1. 电脑上要有 Python，3.8 以上都行。没有的话去 [python.org](https://www.python.org/downloads/) 装一个。
+1. 电脑上要有 Python，3.9 以上都行。没有的话去 [python.org](https://www.python.org/downloads/) 装一个。
 2. 下载 [tree.py](https://raw.githubusercontent.com/Jun-Rex/python-christmas-tree/main/tree.py)。浏览器直接打开了文字，就右键另存为。
 3. 打开终端（Windows 叫 PowerShell），进到放文件的文件夹，输入
 

@@ -3,15 +3,16 @@ on: [push, pull_request]
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.9", "3.14"]
     runs-on: ${{ matrix.os }}
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python }}
-      - run: pip install pytest mypy
-      - run: mypy tree.py
-      - run: python -X utf8 -m pytest -q
+      - uses: astral-sh/setup-uv@v7
+      - run: uvx mypy tree.py
+      - run: uvx --with pytest pytest -q

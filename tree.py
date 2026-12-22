@@ -194,7 +194,7 @@ def show():
     try:
         while True:
             cols, rows = shutil.get_terminal_size()
-            cols, rows = min(cols, 110), min(rows - 2, 52)
+            cols, rows = min(cols, 160), min(rows - 2, 60)
             line = "\n\033[K  打几个字，按回车挂上去：" + "".join(typed[-20:]).encode("utf-8", "ignore").decode() + "▏"
             print("\033[H" + draw(time.time() - start, cols, rows) + line, end="", flush=True)
             time.sleep(0.05)
