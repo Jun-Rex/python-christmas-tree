@@ -7,6 +7,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.10", "3.14"]
+        exclude:                          # 苹果的测试机常常排不上队，只占一台
+          - {os: macos-latest, python: "3.14"}
     runs-on: ${{ matrix.os }}
     env:
       UV_PYTHON: ${{ matrix.python }}
@@ -15,5 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
+        with: {enable-cache: false}
       - run: uvx --with numpy --with pygame-ce mypy tree.py
       - run: uvx --with numpy --with pygame-ce pytest -q
